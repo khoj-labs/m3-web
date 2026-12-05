@@ -50,12 +50,15 @@ export function errorCodeFromStatus(status: number): string {
 export class ApiError extends Error {
   code: string
   status: number
+  /** Optional machine reason from the error body (`{ message, reason }`), e.g. "invalid_zip". */
+  reason?: string
 
-  constructor(status: number, message: string = fallbackMessage) {
+  constructor(status: number, message: string = fallbackMessage, reason?: string) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.code = errorCodeFromStatus(status)
+    this.reason = reason
   }
 }
 
