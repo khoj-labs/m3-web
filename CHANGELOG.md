@@ -4,6 +4,8 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- `Spinner` `bgOverlay`: a scrim over the nearest positioned parent with the icon kept in view while content scrolls, for stale content being replaced. Backwards compatible.
 
 ## [2.2.0] - 2026-12-06
 ### Added
