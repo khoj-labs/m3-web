@@ -4,6 +4,7 @@ import { ErrorBoundarySection } from "./ErrorBoundarySection"
 import { ErrorCodesSection } from "./ErrorCodesSection"
 import { HttpSection, ApiUrlsSection } from "./HttpSection"
 import { LoggerSection } from "./LoggerSection"
+import { UseOffsetListSection } from "./OffsetListSections"
 
 export function UtilsGroup() {
   return (
@@ -15,6 +16,7 @@ export function UtilsGroup() {
       <HttpSection />
       <ApiUrlsSection />
       <CacheSection />
+      <UseOffsetListSection />
       <ConstantsSection />
     </>
   )

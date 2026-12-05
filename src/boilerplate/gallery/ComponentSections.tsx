@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Typography } from "@/components/ui/typography"
 import { Section, Row } from "@/gallery/Section"
 import Frame from "./Frame"
+import { OffsetPaginatorSection } from "./OffsetListSections"
 import Snippet from "./Snippet"
 
 export function ComponentsGroup() {
@@ -93,6 +94,7 @@ export function ComponentsGroup() {
   Save
 </SpinnerButton>`} />
       </Section>
+      <OffsetPaginatorSection />
     </>
   )
 }
