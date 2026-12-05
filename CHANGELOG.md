@@ -4,6 +4,9 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- `useOffsetList` (offset paging state with reset and error handling) and `OffsetPaginator`, in the boilerplate and included in `@m3/all`, with gallery sections.
+- `npm test` runs vitest with jsdom; the offset list hook and paginator ship with tests.
 
 ## [2.1.1] - 2026-12-04
 ### Added
