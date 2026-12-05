@@ -1,0 +1,31 @@
+{
+  "project": "m3-web",
+  "conventions": "Tasks follow /Users/dranzer/code/khojlabs/docs/agent-workforce.yml task_fields. m3-web is a platform registry, so tasks never name a consuming app; ids are M3-prefixed.",
+  "tasks": [
+    {
+      "id": "M3E01",
+      "title": "m3-web: HTTP error classes and default messages in error-codes and http",
+      "wave": 123,
+      "status": "todo",
+      "owner": "frontend-lead",
+      "model": "sonnet",
+      "size": "M",
+      "depends_on": [],
+      "scope": [
+        "src/boilerplate/utils/errorCodes.ts",
+        "src/boilerplate/utils/http.ts",
+        "src/boilerplate/gallery/ErrorCodesSection.tsx",
+        "src/boilerplate/gallery/HttpSection.tsx",
+        "docs/conventions.md"
+      ],
+      "prompt": "Follow CLAUDE.md. It's a platform registry, so name no consuming app. error-codes gains a class model that follows HTTP: success (2xx: say what happened); client (4xx: explain exactly what the user can fix); server (5xx: take responsibility, say we're on it, tell the user to try again in a few hours); network (no response or timeout: check the connection and try again shortly). Export default user-facing messages for 200, 201, 400, 401, 403, 404, 408, 409, 413, 415, 422, 429, 500, 502, 503, 504, network and timeout. Retry hint: when a response carries Retry-After, the message says 'try again in N seconds' instead of 'a few hours'. http keeps the response body's reason and message, plus Retry-After, on ApiError (today messageFrom keeps only body.message, and ApiError drops reason). Apps can override any default per status and per reason without forking the item, and the user's input is never cleared on error. Today: ApiError, byStatus and the generic fallbackMessage are in errorCodes.ts, and toApiError (network → 0, timeout → 408) is in http.ts. m3-web has no test runner, so show each class, the retry hint and an override in the gallery sections. Sagar approves the default copy before release. This replaces REG123.",
+      "acceptance_criteria": [
+        "Classes and default messages exported",
+        "reason, message and Retry-After available on ApiError",
+        "Per-status and per-reason overrides work",
+        "Gallery shows each class, the retry hint and an override",
+        "Sagar approved the default copy"
+      ]
+    }
+  ]
+}
