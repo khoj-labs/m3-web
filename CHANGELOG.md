@@ -4,6 +4,9 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- `ListPage` takes `error`, `filters`, `getHref`, `subtitle`, `createLabel`, and `hasMore`/`onLoadMore` (infinite scroll). While reloading with rows on screen they stay, inert, under a `Spinner bgOverlay`. New `ListPageFilters` (labelled, wrapping filter row). Backwards compatible.
+- `Spinner` `bgOverlay`: a scrim over the nearest positioned parent with the icon kept in view while content scrolls, for stale content being replaced. Backwards compatible.
 
 ## [2.2.0] - 2026-12-06
 ### Added

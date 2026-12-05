@@ -9,12 +9,41 @@ const spinnerVariants = cva("animate-spin text-primary", {
 })
 
 type SpinnerProps = React.ComponentProps<"div"> &
-  VariantProps<typeof spinnerVariants> & {
-    /** Centre in the viewport (upper third), like the original absolute spinner. */
-    fullPage?: boolean
-  }
+  VariantProps<typeof spinnerVariants> &
+  (
+    | {
+      /**
+       * Covers the nearest positioned parent (give it `relative`) with a scrim,
+       * the icon kept in view while the content scrolls. For stale content
+       * that is being replaced.
+       */
+      bgOverlay: true
+      fullPage?: false
+    }
+    | {
+      bgOverlay?: false
+      /** Centre in the viewport (upper third), like the original absolute spinner. */
+      fullPage?: boolean
+    }
+  )
 
-export default function Spinner({ className, size, fullPage = false, ...props }: SpinnerProps) {
+export default function Spinner({ className, size, fullPage = false, bgOverlay = false, ...props }: SpinnerProps) {
+  if (bgOverlay) {
+    return (
+      <div
+        role="status"
+        aria-label="Loading"
+        data-slot="spinner"
+        data-overlay=""
+        className={cn("absolute inset-0 z-10 bg-md-surface/60", className)}
+        {...props}
+      >
+        <div className="sticky top-1/2 flex justify-center py-10">
+          <Loader2Icon className={spinnerVariants({ size })} />
+        </div>
+      </div>
+    )
+  }
   return (
     <div
       role="status"
