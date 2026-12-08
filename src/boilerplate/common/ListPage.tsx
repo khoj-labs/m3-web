@@ -35,7 +35,9 @@ type BodyProps<T> = Pick<Props<T>, "title" | "Icon" | "isLoading" | "error" | "e
 }
 
 /** The state-dependent part of the page: spinner, error or empty state, or the rows. */
-function getBody<T>({ rows, title, Icon, isLoading, error, emptyState, renderItem, getKey, getHref }: BodyProps<T>): ReactNode {
+function getBody<T>({
+  rows, title, Icon, isLoading, error, emptyState, renderItem, getKey, getHref,
+}: BodyProps<T>): ReactNode {
   if (rows.length === 0) {
     if (isLoading) return <Spinner />
     if (error) return <EmptyState title={`Couldn't load ${title.toLowerCase()}`} description={error} Icon={Icon} />
