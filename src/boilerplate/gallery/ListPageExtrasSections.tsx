@@ -8,7 +8,7 @@ import { Row, Section } from "@/gallery/Section"
 import Snippet from "./Snippet"
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
-const names = Array.from({ length: 30 }, (_, i) => `Connection ${i + 1}`)
+const names = Array.from({ length: 8 }, (_, i) => `Connection ${i + 1}`)
 
 export function ListPageFiltersSection() {
   return (
@@ -29,9 +29,8 @@ export function ListPageFiltersSection() {
   )
 }
 
-/** Demo of the optional ListPage props: filters, row links, reload overlay, error, infinite scroll. */
+/** Demo of the optional ListPage props: filters, row links, reload overlay, error. */
 export function ListPageExtrasSection() {
-  const [count, setCount] = useState(8)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -42,15 +41,8 @@ export function ListPageExtrasSection() {
     setLoading(false)
   }
 
-  async function loadMore() {
-    setLoading(true)
-    await sleep(600)
-    setCount((n) => Math.min(n + 8, names.length))
-    setLoading(false)
-  }
-
   return (
-    <Section name="ListPageExtras" title="ListPage: filters, links, errors, infinite scroll">
+    <Section name="ListPageExtras" title="ListPage: filters, links, errors">
       <Row label="Reload keeps the rows under an overlay; the error shows under the rows">
         <Button onClick={() => reload()}>Reload</Button>
         <Button variant="destructive" onClick={() => reload(true)}>Reload with error</Button>
@@ -63,13 +55,11 @@ export function ListPageExtrasSection() {
             createLabel="Add connection"
             createLink="#ListPageExtras"
             filters={<Button variant="outline" size="sm">Active only</Button>}
-            list={names.slice(0, count)}
+            list={names}
             isLoading={loading}
             error={error}
             getHref={(name) => `/connections/${name}`}
             renderItem={(name) => <ListItemText primary={name} />}
-            hasMore={count < names.length}
-            onLoadMore={loadMore}
           />
         </div>
       </MemoryRouter>
@@ -80,8 +70,6 @@ export function ListPageExtrasSection() {
   filters={<StatusFilter />}      // wrapped in ListPageFilters
   error={error}                   // replaces the empty state, or shows under the rows
   getHref={(c) => \`/connections/\${c.id}\`}
-  hasMore={hasMore}               // infinite scroll: onLoadMore fires near the end
-  onLoadMore={loadMore}
   list={rows}
   isLoading={isLoading}           // with rows on screen: they stay, under an overlay
   renderItem={(c) => <ListItemText primary={c.name} />}

@@ -1,33 +1,14 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import { MemoryRouter } from "react-router-dom"
-import { afterEach, beforeEach, expect, test, vi } from "vitest"
+import { afterEach, expect, test } from "vitest"
 import ListPage from "@/boilerplate/common/ListPage"
 
 type Item = { id: string; name: string }
 const items: Item[] = [{ id: "a", name: "Alpha" }, { id: "b", name: "Beta" }]
 
-// jsdom has no IntersectionObserver; this one lets a test scroll the sentinel into view.
-let observed: { cb: IntersectionObserverCallback; el: Element }[] = []
-beforeEach(() => {
-  observed = []
-  vi.stubGlobal("IntersectionObserver", class {
-    cb: IntersectionObserverCallback
-    constructor(cb: IntersectionObserverCallback) { this.cb = cb }
-    observe(el: Element) { observed.push({ cb: this.cb, el }) }
-    disconnect() { observed = observed.filter((o) => o.cb !== this.cb) }
-  })
-})
 afterEach(() => {
   cleanup()
-  vi.unstubAllGlobals()
 })
-const scrollToEnd = () =>
-  observed.forEach((o) =>
-    o.cb(
-      [{ isIntersecting: true, target: o.el } as IntersectionObserverEntry],
-      {} as IntersectionObserver,
-    ),
-  )
 
 function page(props: Partial<React.ComponentProps<typeof ListPage<Item>>> = {}) {
   return (
@@ -90,18 +71,4 @@ test("error with no rows replaces the empty state; with rows it shows under them
 test("getHref makes each row a link", () => {
   render(page({ getHref: (i) => `/things/${i.id}` }))
   expect(screen.getByRole("link", { name: "Beta" }).getAttribute("href")).toBe("/things/b")
-})
-
-test("onLoadMore fires when the end scrolls into view, only while hasMore and not loading", () => {
-  const onLoadMore = vi.fn()
-  const { rerender } = render(page({ hasMore: true, onLoadMore }))
-  scrollToEnd()
-  expect(onLoadMore).toHaveBeenCalledTimes(1)
-  rerender(page({ hasMore: true, onLoadMore, isLoading: true }))
-  scrollToEnd()
-  expect(onLoadMore).toHaveBeenCalledTimes(1)
-  rerender(page({ hasMore: false, onLoadMore }))
-  scrollToEnd()
-  expect(onLoadMore).toHaveBeenCalledTimes(1)
-  expect(document.querySelector('[data-slot="list-page-sentinel"]')).toBeNull()
 })

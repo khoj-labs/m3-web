@@ -13,13 +13,12 @@ test("ListPageFilters is a labelled group", () => {
   expect(screen.getByRole("group", { name: "Filters" })).toBeTruthy()
 })
 
-test("existing props still work: no filters, no sentinel, no overlay", () => {
+test("existing props still work: no filters, no overlay", () => {
   render(
     <MemoryRouter>
       <ListPage title="Things" list={["a"]} isLoading={false} createLink="/new" />
     </MemoryRouter>,
   )
   expect(document.querySelector('[data-slot="list-page-filters"]')).toBeNull()
-  expect(document.querySelector('[data-slot="list-page-sentinel"]')).toBeNull()
   expect(screen.getByText("Create New").closest("a")?.getAttribute("href")).toBe("/new")
 })
