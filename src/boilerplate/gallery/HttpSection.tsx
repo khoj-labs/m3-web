@@ -25,7 +25,9 @@ export function HttpSection() {
     try { setResponse(prettyJson(await http.get(url))) }
     catch (error) {
       setResponse(isApiError(error)
-        ? prettyJson({ code: error.code, message: error.message, name: error.name, status: error.status })
+        ? prettyJson({
+          code: error.code, message: error.message, name: error.name, reason: error.reason, status: error.status,
+        })
         : String(error))
     }
     finally { setSending(false) }
@@ -51,7 +53,9 @@ export function HttpSection() {
       <Pre>{response || "No response yet."}</Pre>
       <Snippet code={`configureHttp({ baseUrl: "https://api.example.com", getToken: () => session.token })
 const connections = await http.get<Connection[]>("/connections")
-await http.post("/connections", { name: "Postgres" })   // throws ApiError on failure`} />
+await http.post("/connections", { name: "Postgres" })   // throws ApiError on failure
+await http.upload("/imports", formData)                 // multipart; 1-hour timeout unless you pass one
+// ApiError.reason carries the error body's optional { reason }, e.g. "invalid_zip"`} />
     </Section>
   )
 }
