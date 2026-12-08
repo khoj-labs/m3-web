@@ -30,44 +30,49 @@ type Props<T> = {
   subtitle?: string
 }
 
+type BodyProps<T> = Pick<Props<T>, "title" | "Icon" | "isLoading" | "error" | "emptyState" | "renderItem" | "getKey" | "getHref"> & {
+  rows: T[]
+}
+
+/** The state-dependent part of the page: spinner, error or empty state, or the rows. */
+function getBody<T>({ rows, title, Icon, isLoading, error, emptyState, renderItem, getKey, getHref }: BodyProps<T>): ReactNode {
+  if (rows.length === 0) {
+    if (isLoading) return <Spinner />
+    if (error) return <EmptyState title={`Couldn't load ${title.toLowerCase()}`} description={error} Icon={Icon} />
+    return emptyState ?? <EmptyState />
+  }
+  return (
+    <div className="relative">
+      <List inert={isLoading} aria-busy={isLoading || undefined}>
+        {rows.map((item, i) => (
+          <ListItem
+            key={getKey?.(item, i) ?? String(i)}
+            {...(getHref ? { interactive: true, render: <Link to={getHref(item)} /> } : {})}
+          >
+            {renderItem ? renderItem(item) : String(item)}
+          </ListItem>
+        ))}
+      </List>
+      {isLoading ? <Spinner bgOverlay /> : null}
+    </div>
+  )
+}
+
 /**
  * PageHeader + filters + loading / empty / error / list states. The header and
  * filters render in every state, so the page layout never jumps.
  */
 export default function ListPage<T>({
   title, subtitle, Icon, createLink, createLabel, filters, list, isLoading, error, emptyState,
-  renderItem = String, getKey = (_, i) => String(i), getHref,
+  renderItem, getKey, getHref,
 }: Props<T>) {
   const rows = list ?? []
-
-  function renderBody(): ReactNode {
-    if (rows.length === 0) {
-      if (isLoading) return <Spinner />
-      if (error) return <EmptyState title={`Couldn't load ${title.toLowerCase()}`} description={error} Icon={Icon} />
-      return emptyState ?? <EmptyState />
-    }
-    return (
-      <div className="relative">
-        <List inert={isLoading} aria-busy={isLoading || undefined}>
-          {rows.map((item, i) => (
-            <ListItem
-              key={getKey(item, i)}
-              {...(getHref ? { interactive: true, render: <Link to={getHref(item)} /> } : {})}
-            >
-              {renderItem(item)}
-            </ListItem>
-          ))}
-        </List>
-        {isLoading ? <Spinner bgOverlay /> : null}
-      </div>
-    )
-  }
 
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={title} subtitle={subtitle} Icon={Icon} createLink={createLink} createLabel={createLabel} />
       {filters ? <ListPageFilters label={`${title} filters`}>{filters}</ListPageFilters> : null}
-      {renderBody()}
+      {getBody({ rows, title, Icon, isLoading, error, emptyState, renderItem, getKey, getHref })}
       {rows.length > 0 && error ? <Typography tone="muted" role="alert">{error}</Typography> : null}
     </div>
   )
