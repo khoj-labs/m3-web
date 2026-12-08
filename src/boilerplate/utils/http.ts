@@ -21,40 +21,47 @@ export function configureHttp(options: Partial<HttpConfig>) {
 type RequestOptions = {
   method: "DELETE" | "GET" | "PATCH" | "POST" | "PUT"
   body?: object
+  /** Sent as multipart (the browser sets Content-Type and boundary). */
+  form?: FormData
+  /** Overrides the configured timeout for this request. */
+  timeoutMs?: number
 }
 
-/** Errors with a body are assumed to be `{ message: string }`; falls back to statusText. */
-async function messageFrom(response: Response) {
+/** Errors with a body are assumed to be `{ message, reason? }`; falls back to statusText. */
+async function errorFrom(response: Response): Promise<ApiError> {
+  let message = response.statusText || fallbackMessage
+  let reason: string | undefined
   try {
-    const body = (await response.json()) as { message?: unknown }
-    if (typeof body.message === "string" && body.message) return body.message
+    const body = (await response.json()) as { message?: unknown; reason?: unknown }
+    if (typeof body.message === "string" && body.message) message = body.message
+    if (typeof body.reason === "string" && body.reason) reason = body.reason
   }
   catch { /* body wasn't JSON */ }
-  return response.statusText || fallbackMessage
+  return new ApiError(response.status, message, reason)
 }
 
-async function request<T>(path: string, { body, method }: RequestOptions): Promise<T> {
+async function request<T>(path: string, { body, form, method, timeoutMs }: RequestOptions): Promise<T> {
   const url = /^https?:\/\//.test(path) ? path : `${config.baseUrl}${path}`
   const token = await config.getToken()
   const headers = new Headers({
     Accept: "application/json",
-    "Content-Type": "application/json",
     "X-Request-ID": crypto.randomUUID(),
     "X-Session-ID": getSessionId(),
   })
   if (token) headers.set("Authorization", `Bearer ${token}`)
+  if (!form) headers.set("Content-Type", "application/json")
 
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), config.timeoutMs)
+  const timer = setTimeout(() => controller.abort(), timeoutMs ?? config.timeoutMs)
   try {
     const response = await fetch(url, {
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: form ?? (body === undefined ? undefined : JSON.stringify(body)),
       credentials: "include",
       headers,
       method,
       signal: controller.signal,
     })
-    if (!response.ok) throw new ApiError(response.status, await messageFrom(response))
+    if (!response.ok) throw await errorFrom(response)
     // 201/204 and other empty responses
     if (response.status === 204 || response.headers.get("content-length") === "0") return {} as T
     try { return (await response.json()) as T }
@@ -85,6 +92,8 @@ const http = {
   patch: <T = unknown>(url: string, body: object) => request<T>(url, { body, method: "PATCH" }),
   post: <T = unknown>(url: string, body: object) => request<T>(url, { body, method: "POST" }),
   put: <T = unknown>(url: string, body: object) => request<T>(url, { body, method: "PUT" }),
+  /** POST a FormData body (file uploads). Defaults to a 1-hour timeout. */
+  upload: <T = unknown>(url: string, form: FormData, timeoutMs = 3_600_000) => request<T>(url, { form, method: "POST", timeoutMs }),
 }
 
 export default http
