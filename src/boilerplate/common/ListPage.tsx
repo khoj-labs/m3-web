@@ -40,14 +40,13 @@ export default function ListPage<T>({
 }: Props<T>) {
   const rows = list ?? []
 
-  let body: ReactNode
-  if (rows.length === 0) {
-    if (isLoading) body = <Spinner />
-    else if (error) body = <EmptyState title={`Couldn't load ${title.toLowerCase()}`} description={error} Icon={Icon} />
-    else body = emptyState ?? <EmptyState />
-  }
-  else {
-    body = (
+  function renderBody(): ReactNode {
+    if (rows.length === 0) {
+      if (isLoading) return <Spinner />
+      if (error) return <EmptyState title={`Couldn't load ${title.toLowerCase()}`} description={error} Icon={Icon} />
+      return emptyState ?? <EmptyState />
+    }
+    return (
       <div className="relative">
         <List inert={isLoading} aria-busy={isLoading || undefined}>
           {rows.map((item, i) => (
@@ -68,7 +67,7 @@ export default function ListPage<T>({
     <div className="flex flex-col gap-4">
       <PageHeader title={title} subtitle={subtitle} Icon={Icon} createLink={createLink} createLabel={createLabel} />
       {filters ? <ListPageFilters label={`${title} filters`}>{filters}</ListPageFilters> : null}
-      {body}
+      {renderBody()}
       {rows.length > 0 && error ? <Typography tone="muted" role="alert">{error}</Typography> : null}
     </div>
   )
