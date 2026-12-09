@@ -4,10 +4,15 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+
+## [2.3.0] - 2026-12-09
 ### Added
-- `ListPage` takes `error`, `filters`, `getHref`, `subtitle` and `createLabel`. While reloading with rows on screen they stay, inert, under a `Spinner bgOverlay`. New `ListPageFilters` (labelled, wrapping filter row). Backwards compatible.
-- `Spinner` `bgOverlay`: a scrim over the nearest positioned parent with the icon kept in view while content scrolls, for stale content being replaced. Backwards compatible.
-- `http.upload(url, form, timeoutMs?)` sends multipart `FormData` (default 1-hour timeout), and requests take a per-request `timeoutMs`. `http` reads an optional `reason` from the error body, exposed as `ApiError.reason` (third constructor argument). Backwards compatible.
+- `ListPage` props `error`, `filters`, `getHref`, `subtitle` and `createLabel`. `error` replaces the empty state when there are no rows and shows under the rows otherwise; `getHref` makes each row a link.
+- `ListPageFilters`: a labelled, wrapping row for filter controls. `ListPage` wraps `filters` in it.
+- `Spinner` `bgOverlay`: a scrim over the nearest positioned parent with the icon kept in view while content scrolls, for stale content being replaced.
+- `http.upload(url, form, timeoutMs?)` sends multipart `FormData` (default 1-hour timeout), and requests take a per-request `timeoutMs`. `http` reads an optional `reason` from the error body, exposed as `ApiError.reason` (third constructor argument).
+### Changed
+- `ListPage` with `isLoading` while rows are on screen now keeps the rows, inert, under a `Spinner bgOverlay`. Before, a plain spinner replaced them. With no rows the plain spinner still shows.
 
 ## [2.2.0] - 2026-12-06
 ### Added
