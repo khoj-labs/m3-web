@@ -5,6 +5,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 ### Added
+- `ListPage` takes `error`, `filters`, `getHref`, `subtitle` and `createLabel`. While reloading with rows on screen they stay, inert, under a `Spinner bgOverlay`. New `ListPageFilters` (labelled, wrapping filter row). Backwards compatible.
 - `Spinner` `bgOverlay`: a scrim over the nearest positioned parent with the icon kept in view while content scrolls, for stale content being replaced. Backwards compatible.
 - `http.upload(url, form, timeoutMs?)` sends multipart `FormData` (default 1-hour timeout), and requests take a per-request `timeoutMs`. `http` reads an optional `reason` from the error body, exposed as `ApiError.reason` (third constructor argument). Backwards compatible.
 

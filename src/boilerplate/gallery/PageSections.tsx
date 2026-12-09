@@ -1,6 +1,7 @@
 import { AppAlertsSection } from "./AppAlertsSection"
 import { HeaderSection, NavSection, SideNavSection, UserSettingsSection } from "./ChromeSections"
 import { AppShellSection, BrandedLayoutSection } from "./LayoutSections"
+import { ListPageExtrasSection, ListPageFiltersSection } from "./ListPageExtrasSections"
 import { EmptyStateSection, ListPageSection } from "./ListPageSections"
 import { PageHeaderSection } from "./PageHeaderSection"
 import { PageNotFoundSection, PrivateRouteSection } from "./RoutingSections"
@@ -11,6 +12,8 @@ export function PageComponentsGroup() {
       <HeaderSection />
       <PageHeaderSection />
       <ListPageSection />
+      <ListPageFiltersSection />
+      <ListPageExtrasSection />
       <EmptyStateSection />
       <PrivateRouteSection />
       <AppAlertsSection />

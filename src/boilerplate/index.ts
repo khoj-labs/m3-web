@@ -4,6 +4,7 @@ export { default as BreadcrumbsNavigation, type TBreadcrumb } from "./common/Bre
 export { default as EmptyState } from "./common/EmptyState"
 export { default as ErrorBoundary } from "./common/ErrorBoundary"
 export { default as ListPage } from "./common/ListPage"
+export { default as ListPageFilters } from "./common/ListPageFilters"
 export { default as OffsetPaginator } from "./common/OffsetPaginator"
 export { default as PageHeader } from "./common/PageHeader"
 export { default as PrivateRoute } from "./common/PrivateRoute"
