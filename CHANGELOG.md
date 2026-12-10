@@ -4,6 +4,8 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+
+## [2.3.1] - 2026-12-10
 ### Fixed
 - The gallery's Page components tab crashed: the ListPage extras demo nested a `MemoryRouter` inside the app's router. The demo now uses the app's router and its row links stay on the section.
 
