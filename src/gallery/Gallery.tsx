@@ -10,9 +10,10 @@ import { Toaster } from "@/components/ui/sonner"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Typography } from "@/components/ui/typography"
+import { SiteAppBar } from "@/site/SiteAppBar"
+import { SiteFooter } from "@/site/SiteFooter"
 import { DisplaySections } from "./DisplaySections"
 import { FormSections } from "./FormSections"
-import { GalleryAppBar } from "./GalleryAppBar"
 import { GalleryNav } from "./GalleryNav"
 import { tabs } from "./galleryTabs"
 import { OverlaySections } from "./OverlaySections"
@@ -52,9 +53,9 @@ export default function Gallery() {
   return (
     <AppAlerts>
       <TooltipProvider>
-        <GalleryAppBar elevated={y > 8} />
+        <SiteAppBar elevated={y > 8} />
 
-        <div className="mx-auto max-w-6xl px-4 pt-4 pb-28 md:pb-12">
+        <div className="mx-auto max-w-6xl px-4 pt-4 pb-12">
           <Tabs value={tab} onValueChange={select}>
             <TabsList variant="line" className="hidden md:inline-flex">
               {tabs.map(({ Icon, label, value }) => (
@@ -91,6 +92,8 @@ export default function Gallery() {
             ))}
           </Tabs>
         </div>
+
+        <SiteFooter className="pb-20 md:pb-0" /> {/* pb clears the mobile bottom navigation */}
 
         <BottomNavigation className="md:hidden" position="fixed" value={tab} onValueChange={select}>
           {tabs.map(({ Icon, label, value }) => (

@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Typography } from "@/components/ui/typography"
 
-const repoUrl = "https://github.com/khoj-labs/m3-web"
+export const repoUrl = "https://github.com/khoj-labs/m3-web"
+export const khojLabsLogo = "https://res.cloudinary.com/ujyfil6v/image/upload/v1794861666/favicon.svg"
 
 /** GitHub mark (lucide no longer ships brand icons). */
 function GithubIcon() {
@@ -14,17 +15,23 @@ function GithubIcon() {
   )
 }
 
-export function GalleryAppBar({ elevated }: { elevated: boolean }) {
+/** The app bar on every page: Khoj Labs and m3 marks, centred title, version and GitHub. */
+export function SiteAppBar({ elevated = false }: { elevated?: boolean }) {
   return (
     <AppBar position="sticky" color="container" elevated={elevated}>
       <AppBarLeading className="gap-3">
         <a href="https://khojlabs.com" target="_blank" rel="noreferrer" aria-label="Khoj Labs" className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-          <img src="https://res.cloudinary.com/ujyfil6v/image/upload/v1794861666/favicon.svg" alt="" className="size-10 rounded-lg" />
+          <img src={khojLabsLogo} alt="" className="size-10 rounded-lg" />
         </a>
         <Separator orientation="vertical" className="min-h-full" />
-        <img src="/favicon.svg" alt="" className="size-10" />
+        <a href="/" aria-label="m3 home" className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          <img src="/favicon.svg" alt="" className="size-10" />
+        </a>
       </AppBarLeading>
-      <AppBarTitle>M3</AppBarTitle>
+      {/* Absolutely centred so the leading marks and the actions don't push it off centre. */}
+      <AppBarTitle className="absolute left-1/2 max-w-[calc(100%-18rem)] flex-none -translate-x-1/2 text-center">
+        M3<span className="hidden md:inline">: Material v3 Components &amp; Boilerplate</span>
+      </AppBarTitle>
       <AppBarActions>
         <Typography variant="caption" tone="muted">v {__APP_VERSION__}</Typography>
         <Button variant="ghost" size="icon-lg" className="rounded-full" aria-label="m3 on GitHub" nativeButton={false} render={<a href={repoUrl} target="_blank" rel="noreferrer" />}>
