@@ -30,9 +30,6 @@ export function SiteFooter({ className }: { className?: string }) {
             ))}
           </nav>
         </div>
-        <Typography tone="muted">
-          We&rsquo;re a software studio. We build the tools we want to use ourselves, then share them.
-        </Typography>
         <Typography variant="caption" tone="muted">
           &copy; {new Date().getFullYear()} Khoj Labs. m3 is open source under Apache-2.0.
         </Typography>
