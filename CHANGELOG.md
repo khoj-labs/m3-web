@@ -10,6 +10,7 @@ This project follows [Semantic Versioning](https://semver.org).
 ### Changed
 - `Card` (m3-card) is now raised to level 1 by default. Pass `raised={false}` for the previous plain shadcn look.
 - The card's variants moved to `m3-card.variants.ts`, which ships inside the `m3-card` item.
+- New m3 icons. The site serves its own `favicon.svg` (follows the OS light/dark theme), `favicon.ico` and `apple-touch-icon.png` instead of the hosted PNG, and the gallery app bar shows the m3 icon in place of the placeholder.
 
 ## [2.3.1] - 2026-12-10
 ### Fixed
