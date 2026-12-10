@@ -1,5 +1,6 @@
 import { AppBarSection, BottomNavigationSection } from "./DisplayAppBarSections"
-import { AccordionSection, CardSection } from "./DisplayContainerSections"
+import { CardSection } from "./DisplayCardSections"
+import { AccordionSection } from "./DisplayContainerSections"
 import { AlertSection, ProgressSection, SkeletonSection, TableSection } from "./DisplayDataSections"
 import { CollapsibleSection, ListSection } from "./DisplayListSections"
 import { BreadcrumbSection, PaginationSection } from "./DisplayNavigationSections"
