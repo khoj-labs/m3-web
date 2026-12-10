@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { MemoryRouter } from "react-router-dom"
 import ListPage from "@/boilerplate/common/ListPage"
 import ListPageFilters from "@/boilerplate/common/ListPageFilters"
 import { Button } from "@/components/ui/button"
@@ -47,22 +46,21 @@ export function ListPageExtrasSection() {
         <Button onClick={() => reload()}>Reload</Button>
         <Button variant="destructive" onClick={() => reload(true)}>Reload with error</Button>
       </Row>
-      <MemoryRouter>
-        <div className="max-h-96 overflow-auto rounded-xl border border-border p-4">
-          <ListPage
-            title="Connections"
-            subtitle="Rows link to their detail page"
-            createLabel="Add connection"
-            createLink="#ListPageExtras"
-            filters={<Button variant="outline" size="sm">Active only</Button>}
-            list={names}
-            isLoading={loading}
-            error={error}
-            getHref={(name) => `/connections/${name}`}
-            renderItem={(name) => <ListItemText primary={name} />}
-          />
-        </div>
-      </MemoryRouter>
+      {/* The gallery already runs inside the app's router; the demo links stay on this section. */}
+      <div className="max-h-96 overflow-auto rounded-xl border border-border p-4">
+        <ListPage
+          title="Connections"
+          subtitle="Rows link to their detail page"
+          createLabel="Add connection"
+          createLink="#ListPageExtras"
+          filters={<Button variant="outline" size="sm">Active only</Button>}
+          list={names}
+          isLoading={loading}
+          error={error}
+          getHref={() => "#ListPageExtras"}
+          renderItem={(name) => <ListItemText primary={name} />}
+        />
+      </div>
       <Snippet code={`<ListPage
   title="Connections"
   subtitle="Rows link to their detail page"
