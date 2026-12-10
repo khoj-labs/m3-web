@@ -4,6 +4,8 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+
+## [2.4.0] - 2026-12-10
 ### Added
 - Checkable `Card` (m3-card): `checked`, `defaultChecked` and `onCheckedChange` make the card a checkbox (`role="checkbox"`, `aria-checked`, Space/Enter, focus ring). A checked card sinks: no shadow, one tone deeper, primary outline. Clicks on buttons and links inside the card do not toggle it.
 - `CardEyebrow`: a label-medium line above the title that leads with a check mark when its card is checked.
