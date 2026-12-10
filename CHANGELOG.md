@@ -10,7 +10,7 @@ This project follows [Semantic Versioning](https://semver.org).
 ### Changed
 - `Card` (m3-card) is now raised to level 1 by default. Pass `raised={false}` for the previous plain shadcn look.
 - The card's variants moved to `m3-card.variants.ts`, which ships inside the `m3-card` item.
-- New m3 icons. The site serves its own `favicon.svg` (follows the OS light/dark theme), `favicon.ico` and `apple-touch-icon.png` instead of the hosted PNG, and the gallery app bar shows the m3 icon in place of the placeholder.
+- New m3 icons. The site serves its own `favicon.svg` (follows the OS light/dark theme), `favicon.ico` and `apple-touch-icon.png` instead of the hosted PNG, and the gallery app bar shows the m3 icon in place of the placeholder. The full icon set (light, dark, adaptive) is in `public/icons/`; Chrome and Firefox also get a 32px PNG favicon matching the OS theme, and a web app manifest gives Android home-screen icons, including a maskable one.
 - The landing page and gallery share one app bar, with the title centred as "M3: Material v3 Components & Boilerplate" ("M3" on small screens), and a Khoj Labs footer.
 
 ## [2.3.1] - 2026-12-10
