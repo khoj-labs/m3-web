@@ -1,7 +1,8 @@
 import Spinner from "@/boilerplate/common/Spinner"
-import { AppBar, AppBarActions, AppBarTitle } from "@/components/ui/app-bar"
 import { Paper } from "@/components/ui/paper"
 import { Typography } from "@/components/ui/typography"
+import { SiteAppBar } from "@/site/SiteAppBar"
+import { SiteFooter } from "@/site/SiteFooter"
 import { useCatalog } from "./catalog"
 import { LandingBody } from "./LandingBody"
 import { LandingLinks } from "./LandingLinks"
@@ -10,14 +11,9 @@ import { LandingLinks } from "./LandingLinks"
 export default function LandingPage() {
   const { catalog, failed } = useCatalog()
   return (
-    <div className="min-h-svh">
-      <AppBar position="sticky" color="container">
-        <AppBarTitle>M3</AppBarTitle>
-        <AppBarActions>
-          <Typography variant="caption" tone="muted">v {__APP_VERSION__}</Typography>
-        </AppBarActions>
-      </AppBar>
-      <main className="mx-auto flex max-w-4xl flex-col gap-8 px-4 pt-6 pb-16">
+    <div className="flex min-h-svh flex-col">
+      <SiteAppBar />
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 pt-6 pb-16">
         <LandingLinks />
         {catalog && <LandingBody catalog={catalog} />}
         {failed && (
@@ -28,6 +24,7 @@ export default function LandingPage() {
         )}
         {!catalog && !failed && <Spinner />}
       </main>
+      <SiteFooter />
     </div>
   )
 }
