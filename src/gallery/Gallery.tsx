@@ -69,7 +69,7 @@ export default function Gallery() {
                   <aside className="hidden lg:block">
                     <div className="sticky top-20"><GalleryNav tab={tab} /></div>
                   </aside>
-                  <main className="min-w-0">
+                  <main className="min-w-0 [&>[data-group]:last-child>section:last-of-type]:border-b-0">
                     <Typography tone="muted">{description}</Typography>
                     {value === "components" && (
                       <>
