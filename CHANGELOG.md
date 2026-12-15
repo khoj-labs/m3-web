@@ -4,6 +4,9 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- `TruncatedText` (m3 `TruncatedText`, `lines` = 1 or n) and `CompactNumber` (m3 `CompactNumber`, `value`): shorten long text and large numbers. The full text or exact value shows in a tooltip on hover and focus, and only when the text is actually cut (measured, rechecked on resize). On touch screens (`hover: none`) a tooltip-styled popover opens on tap instead; it closes on an outside tap, a second tap or Escape, and only one is open at a time. The full value stays available to screen readers. `CompactNumber` uses `formatCompact` with tabular figures. Both, and the format utils, are exported from `src/boilerplate/index.ts`. Gallery sections show phone and desktop widths.
+- `format` util (m3 `format`): `formatCompact` (12k, 1.2M, 3.4B; lowercase k, uppercase M, B, T), `formatExact` (cached `Intl.NumberFormat`, empty string for null, undefined and NaN), `formatDuration`, `formatCost` and `truncateMiddle` (keeps both ends, never splits an emoji or surrogate pair), with a gallery section on the Utils tab and vitest coverage.
 ### Changed
 - Visible change for products: `ListPage` shows skeleton rows instead of a `Spinner` while loading, exported as `ListPage.Skeleton`. On reload the previous rows stay visible and interactive, marked `aria-busy` and dimmed, instead of sitting under a scrim.
 ### Added
