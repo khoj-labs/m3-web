@@ -24,7 +24,6 @@ function page(props: Partial<React.ComponentProps<typeof ListPage<Item>>> = {}) 
     </MemoryRouter>
   )
 }
-const overlay = () => document.querySelector('[data-slot="spinner"][data-overlay]')
 const list = () => document.querySelector('[data-slot="list"]')
 
 test("rows, with header and create link", () => {
@@ -36,17 +35,18 @@ test("rows, with header and create link", () => {
   expect(screen.queryByRole("status")).toBeNull()
 })
 
-test("first load: a plain spinner, header and filters still shown", () => {
+test("first load: skeleton rows, no spinner, header and filters still shown", () => {
   render(page({ list: [], isLoading: true, filters: <button type="button">Last 7 days</button> }))
-  expect(screen.getByRole("status")).toBeTruthy()
-  expect(overlay()).toBeNull()
+  expect(screen.getByRole("status").getAttribute("aria-busy")).toBe("true")
+  expect(document.querySelectorAll('[data-slot="skeleton"]').length).toBeGreaterThan(0)
+  expect(document.querySelector('[data-slot="spinner"]')).toBeNull()
   expect(screen.getByRole("group", { name: "Things filters" })).toBeTruthy()
 })
 
-test("loading with rows: stale rows stay, inert, under the overlay", () => {
+test("reload: previous rows stay visible, marked busy, no spinner", () => {
   render(page({ isLoading: true }))
-  expect(overlay()).toBeTruthy()
-  expect(list()?.hasAttribute("inert")).toBe(true)
+  expect(document.querySelector('[data-slot="spinner"]')).toBeNull()
+  expect(list()?.hasAttribute("inert")).toBe(false)
   expect(list()?.getAttribute("aria-busy")).toBe("true")
   expect(screen.getByText("Alpha")).toBeTruthy()
 })

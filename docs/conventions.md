@@ -25,6 +25,7 @@ Every component is on Base UI; `radix-ui` is no longer a dependency. Two things 
 - Throw `ApiError` for HTTP failures; add error codes to `ErrorCodes` in `utils/errorCodes.ts`.
 - react-router v7 forbids nested routers. A demo that needs its own router goes in `EmbedRoutes.tsx` and is shown in an `<iframe>`.
 - No MUI, Emotion or Auth0. `PrivateRoute` is auth-agnostic on purpose.
+- **A component that renders data exports its loading skeleton as a sub-part in the same file**: `Foo.Skeleton` (for example `ListPage.Skeleton`), built on `ui/skeleton` and shaped like the content it replaces, never a page-wide spinner. A layout change to the component updates its skeleton in the same change. When data reloads, keep the current content visible and mark it busy (`aria-busy`) instead of covering it. See UI-GUIDE, Data states.
 - Import across folders with `@/boilerplate/...`, never `../` (ESLint error). Sibling `./` imports are fine.
 
 ### Configuring the boilerplate
