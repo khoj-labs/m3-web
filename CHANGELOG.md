@@ -6,6 +6,10 @@ This project follows [Semantic Versioning](https://semver.org).
 ## [Unreleased]
 ### Added
 - `format` util (m3 `format`): `formatCompact` (12k, 1.2M, 3.4B; lowercase k, uppercase M, B, T), `formatExact` (cached `Intl.NumberFormat`, empty string for null, undefined and NaN), `formatDuration`, `formatCost` and `truncateMiddle` (keeps both ends, never splits an emoji or surrogate pair), with a gallery section on the Utils tab and vitest coverage.
+### Changed
+- Visible change for products: `ListPage` shows skeleton rows instead of a `Spinner` while loading, exported as `ListPage.Skeleton`. On reload the previous rows stay visible and interactive, marked `aria-busy` and dimmed, instead of sitting under a scrim.
+### Added
+- Convention in `docs/conventions.md`: a component that renders data exports its skeleton as a `.Skeleton` sub-part in the same file, and a layout change updates it in the same change.
 
 ## [2.4.0] - 2026-12-10
 ### Added
