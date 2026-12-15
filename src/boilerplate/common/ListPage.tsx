@@ -2,7 +2,7 @@
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { List, ListItem } from "@/components/ui/list"
+import { List, ListItem, ListItemText, ListItemTrailing } from "@/components/ui/list"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Typography } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
@@ -35,16 +35,27 @@ type BodyProps<T> = Pick<Props<T>, "title" | "Icon" | "isLoading" | "error" | "e
   rows: T[]
 }
 
-/** Placeholder rows shaped like ListPage's rows (a primary and a secondary line). Keep in step with the row layout. */
-function ListPageSkeleton({ rows = 5 }: { rows?: number }) {
+/** Shared by loaded and skeleton rows, so a row layout change updates both. min-h-15 = 60px floor. */
+const ROW_CLASS = "min-h-15"
+
+/**
+ * Placeholder rows built from the same ListItem, ListItemText and ListItemTrailing as real rows (same padding,
+ * min-height and layout). Pass `trailing` when your rows end with a badge, button or similar.
+ */
+function ListPageSkeleton({ rows = 5, trailing = false }: {
+  rows?: number
+  /** Adds a trailing placeholder (a pill) mirroring the row's trailing slot. Default false. */
+  trailing?: boolean
+}) {
   return (
     <List role="status" aria-busy="true" aria-label="Loading">
       {Array.from({ length: rows }, (_, i) => (
-        <ListItem key={i} interactive={false}>
-          <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <Skeleton className="h-4 w-1/3" />
-            <Skeleton className="h-3.5 w-1/2" />
-          </span>
+        <ListItem key={i} interactive={false} className={ROW_CLASS}>
+          <ListItemText
+            primary={<Skeleton className="my-1 h-4 w-1/3" />}
+            secondary={<Skeleton className="my-[3px] h-3.5 w-1/2" />}
+          />
+          {trailing ? <ListItemTrailing><Skeleton className="h-6 w-14 rounded-full" /></ListItemTrailing> : null}
         </ListItem>
       ))}
     </List>
@@ -65,6 +76,7 @@ function getBody<T>({
       {rows.map((item, i) => (
         <ListItem
           key={getKey?.(item, i) ?? String(i)}
+          className={ROW_CLASS}
           {...(getHref ? { interactive: true, render: <Link to={getHref(item)} /> } : {})}
         >
           {renderItem ? renderItem(item) : String(item)}

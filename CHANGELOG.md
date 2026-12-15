@@ -9,6 +9,8 @@ This project follows [Semantic Versioning](https://semver.org).
 - `CompactNumber` is `relative`, so its screen-reader span no longer escapes an `overflow-auto` wrapper and causes page-level horizontal scroll.
 - `PageHeader` title no longer overflows with a very long unbroken title: the h1 has `min-w-0 wrap-anywhere` and the text is clamped to two lines with `TruncatedText` (full title in the tooltip).
 
+- `ListPage.Skeleton` rows now reuse the real row's `ListItem`, `ListItemText` layout and a shared `min-h-15`, so they match loaded rows in height (about 60px) instead of being shorter. New optional `trailing` prop (default `false`) adds a trailing pill placeholder for rows that end with a badge. `ListPage` props are unchanged.
+
 ## [2.5.0] - 2026-12-15
 ### Added
 - `TruncatedText` (m3 `TruncatedText`, `lines` = 1 or n) and `CompactNumber` (m3 `CompactNumber`, `value`): shorten long text and large numbers. The full text or exact value shows in a tooltip on hover and focus, and only when the text is actually cut (measured, rechecked on resize). On touch screens (`hover: none`) a tooltip-styled popover opens on tap instead; it closes on an outside tap, a second tap or Escape, and only one is open at a time. The full value stays available to screen readers. `CompactNumber` uses `formatCompact` with tabular figures. Both, and the format utils, are exported from `src/boilerplate/index.ts`. Gallery sections show phone and desktop widths.
