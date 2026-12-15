@@ -4,6 +4,8 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- `format` util (m3 `format`): `formatCompact` (12k, 1.2M, 3.4B; lowercase k, uppercase M, B, T), `formatExact` (cached `Intl.NumberFormat`, empty string for null, undefined and NaN), `formatDuration`, `formatCost` and `truncateMiddle` (keeps both ends, never splits an emoji or surrogate pair), with a gallery section on the Utils tab and vitest coverage.
 
 ## [2.4.0] - 2026-12-10
 ### Added
