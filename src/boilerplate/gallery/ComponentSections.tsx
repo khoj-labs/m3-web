@@ -8,6 +8,7 @@ import { Section, Row } from "@/gallery/Section"
 import { OffsetPaginatorSection } from "./OffsetListSections"
 import Snippet from "./Snippet"
 import { SpinnerSection } from "./SpinnerSection"
+import { CompactNumberSection, TruncatedTextSection } from "./TruncationSections"
 
 export function ComponentsGroup() {
   const [busy, setBusy] = useState(false)
@@ -42,6 +43,8 @@ export function ComponentsGroup() {
       </Section>
 
       <SpinnerSection />
+      <TruncatedTextSection />
+      <CompactNumberSection />
 
       <Section name="SpinnerButton" title="SpinnerButton">
         <Row label="Click to load for 1.5s / always loading / disabled">
