@@ -4,6 +4,10 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Changed
+- Visible change for products: `ListPage` shows skeleton rows instead of a `Spinner` while loading, exported as `ListPage.Skeleton`. On reload the previous rows stay visible and interactive, marked `aria-busy` and dimmed, instead of sitting under a scrim.
+### Added
+- Convention in `docs/conventions.md`: a component that renders data exports its skeleton as a `.Skeleton` sub-part in the same file, and a layout change updates it in the same change.
 
 ## [2.4.0] - 2026-12-10
 ### Added

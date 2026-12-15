@@ -20,11 +20,11 @@ export function ListPageSection() {
   const [list, setList] = useState<Connection[] | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
-  async function load(url: string) {
+  async function load(url: string, reset = true) {
     setIsLoading(true)
-    setList(null)
+    if (reset) setList(null)
     try {
-      await sleep(1200) // so the spinner is visible; the request itself is instant
+      await sleep(1200) // so the loading state is visible; the request itself is instant
       setList(await http.get<Connection[]>(url))
     }
     catch (error) {
@@ -35,9 +35,10 @@ export function ListPageSection() {
 
   return (
     <Section name="ListPage" title="ListPage">
-      <Row label="Each button fetches through the http client (the spinner is the isLoading state)">
+      <Row label="Each button fetches through the http client (skeleton rows are the isLoading state)">
         <Button onClick={() => load("/demo/connections.json")}>Fetch connections</Button>
         <Button variant="secondary" onClick={() => load("/demo/empty.json")}>Fetch empty list</Button>
+        <Button variant="outline" onClick={() => load("/demo/connections.json", false)} disabled={list === null}>Reload (keeps rows)</Button>
         <Button variant="destructive" onClick={() => load(`${UNREACHABLE_BASE_URL}/connections`)}>Simulate failure</Button>
       </Row>
       <div className="rounded-xl border border-border p-4">
@@ -52,12 +53,15 @@ export function ListPageSection() {
           emptyState={list === null ? <EmptyState title="Nothing fetched yet" description="Use a button above." /> : undefined}
         />
       </div>
+      <Row label="ListPage.Skeleton, the first-load state on its own">
+        <div className="w-full max-w-md"><ListPage.Skeleton rows={3} /></div>
+      </Row>
       <Snippet code={`<ListPage
   title="Connections"
   Icon={Cable}
   createLink="/connections/new"
   list={connections}          // null/[] shows the empty state
-  isLoading={isLoading}       // shows the spinner
+  isLoading={isLoading}       // first load: skeleton rows; reload: rows stay, marked busy
   getKey={(c) => c.name}
   renderItem={(c) => <ListItemText primary={c.name} secondary={c.type} />}
 />`} />
