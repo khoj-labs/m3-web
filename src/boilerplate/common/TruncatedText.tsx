@@ -5,16 +5,20 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils"
 
 const NO_HOVER = "(hover: none)"
+// jsdom and old webviews have no matchMedia: treat as a device with hover.
+const hasMedia = () => typeof window.matchMedia === "function"
 const subscribe = (cb: () => void) => {
+  if (!hasMedia()) return () => {}
   const mq = window.matchMedia(NO_HOVER)
   mq.addEventListener("change", cb)
   return () => mq.removeEventListener("change", cb)
 }
-const useNoHover = () => useSyncExternalStore(subscribe, () => window.matchMedia(NO_HOVER).matches, () => false)
+const getNoHover = () => hasMedia() && window.matchMedia(NO_HOVER).matches
+const useNoHover = () => useSyncExternalStore(subscribe, getNoHover, () => false)
 
 // Only one tap popover is open at a time: opening one closes the previous.
 let closePrevious: (() => void) | undefined
-const tipClass = "w-fit max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-background ring-0 break-words"
+const tipClass = "w-fit max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-background ring-0 wrap-anywhere"
 
 type RevealProps = { active: boolean; children: React.ReactNode; content: React.ReactNode }
 
@@ -43,7 +47,7 @@ export function RevealOnDemand({ active, children, className, content, ref, ...r
   return (
     <Tooltip disabled={!active}>
       <TooltipTrigger render={trigger}>{children}</TooltipTrigger>
-      <TooltipContent className="break-words">{content}</TooltipContent>
+      <TooltipContent className="wrap-anywhere">{content}</TooltipContent>
     </Tooltip>
   )
 }
