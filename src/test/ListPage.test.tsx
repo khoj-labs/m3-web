@@ -72,3 +72,18 @@ test("getHref makes each row a link", () => {
   render(page({ getHref: (i) => `/things/${i.id}` }))
   expect(screen.getByRole("link", { name: "Beta" }).getAttribute("href")).toBe("/things/b")
 })
+
+test("skeleton rows share the loaded rows' structure and min-height; trailing is optional", () => {
+  const { container, rerender } = render(page())
+  const loaded = container.querySelector('li[data-slot="list-item"]') as HTMLElement
+  rerender(page({ list: [], isLoading: true }))
+  const skel = container.querySelector('li[data-slot="list-item"]') as HTMLElement
+  expect(loaded.className).toContain("min-h-15")
+  const rowClasses = (el: HTMLElement) => el.className.split(" ").filter((c) => !c.startsWith("hover:") && !c.startsWith("focus-visible:") && !c.startsWith("active:") && c !== "cursor-pointer").sort()
+  expect(rowClasses(skel)).toEqual(rowClasses(loaded))
+  expect(skel.querySelector('[data-slot="list-item-text"]')).toBeTruthy()
+  expect(skel.querySelector('[data-slot="list-item-trailing"]')).toBeNull()
+  cleanup()
+  render(<ListPage.Skeleton rows={2} trailing />)
+  expect(document.querySelectorAll('[data-slot="list-item-trailing"]').length).toBe(2)
+})

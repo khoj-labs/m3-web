@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Typography } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import BreadcrumbsNavigation, { type TBreadcrumb } from "./BreadcrumbsNavigation"
+import TruncatedText from "./TruncatedText"
 
 type Props = {
   title: string
@@ -21,9 +22,9 @@ export default function PageHeader({ title, subtitle, Icon, createLink, createLa
   return (
     <header data-slot="page-header" className={cn("flex flex-col gap-3", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Typography as="h1" variant="headline" className="flex items-center gap-3">
+        <Typography as="h1" variant="headline" className="flex min-w-0 items-center gap-3 wrap-anywhere">
           {Icon ? <Icon className="size-8 text-primary" aria-hidden /> : null}
-          {title}
+          <TruncatedText lines={2}>{title}</TruncatedText>
         </Typography>
         {createLink ? (
           <Button nativeButton={false} render={<Link to={createLink} />}>{createLabel}</Button>

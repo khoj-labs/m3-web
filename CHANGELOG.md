@@ -4,6 +4,12 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Fixed
+- `TruncatedText` and `CompactNumber` tooltips and tap popovers wrap a long unbroken word (`wrap-anywhere` instead of `break-words`).
+- `CompactNumber` is `relative`, so its screen-reader span no longer escapes an `overflow-auto` wrapper and causes page-level horizontal scroll.
+- `PageHeader` title no longer overflows with a very long unbroken title: the h1 has `min-w-0 wrap-anywhere` and the text is clamped to two lines with `TruncatedText` (full title in the tooltip).
+
+- `ListPage.Skeleton` rows now reuse the real row's `ListItem`, `ListItemText` layout and a shared `min-h-15`, so they match loaded rows in height (about 60px) instead of being shorter. New optional `trailing` prop (default `false`) adds a trailing pill placeholder for rows that end with a badge. `ListPage` props are unchanged.
 
 ## [2.5.0] - 2026-12-15
 ### Added

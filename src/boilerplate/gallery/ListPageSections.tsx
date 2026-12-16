@@ -53,8 +53,9 @@ export function ListPageSection() {
           emptyState={list === null ? <EmptyState title="Nothing fetched yet" description="Use a button above." /> : undefined}
         />
       </div>
-      <Row label="ListPage.Skeleton, the first-load state on its own">
+      <Row label="ListPage.Skeleton, the first-load state on its own; with and without trailing">
         <div className="w-full max-w-md"><ListPage.Skeleton rows={3} /></div>
+        <div className="w-full max-w-md"><ListPage.Skeleton rows={3} trailing /></div>
       </Row>
       <Snippet code={`<ListPage
   title="Connections"
@@ -64,7 +65,9 @@ export function ListPageSection() {
   isLoading={isLoading}       // first load: skeleton rows; reload: rows stay, marked busy
   getKey={(c) => c.name}
   renderItem={(c) => <ListItemText primary={c.name} secondary={c.type} />}
-/>`} />
+/>
+
+// Rows with a trailing badge: <ListPage.Skeleton trailing />`} />
     </Section>
   )
 }

@@ -13,7 +13,7 @@ export default function CompactNumber({ className, value, ...props }: CompactNum
       active={compact !== exact && exact !== ""}
       content={exact}
       data-slot="compact-number"
-      className={cn("inline-block text-right tabular-nums", className)}
+      className={cn("relative inline-block text-right tabular-nums", className)}
       {...props}
     >
       <span aria-hidden="true">{compact}</span>

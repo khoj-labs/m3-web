@@ -1,4 +1,5 @@
 import CompactNumber from "@/boilerplate/common/CompactNumber"
+import PageHeader from "@/boilerplate/common/PageHeader"
 import TruncatedText from "@/boilerplate/common/TruncatedText"
 import { Row, Section } from "@/gallery/Section"
 import Snippet from "./Snippet"
@@ -8,6 +9,7 @@ const PATH = "/Users/someone/code/khojlabs/m3-web/src/boilerplate/gallery/Trunca
 const NON_LATIN = "सभी उपयोगकर्ताओं के लिए मासिक रिपोर्ट और विश्लेषण का विस्तृत सारांश यहाँ दिया गया है"
 const CJK = "第四季度客户留存分析报告，包括所有后续跟进说明和负责人备注"
 const ARABIC = "تقرير شهري مفصل عن جميع المستخدمين مع ملخص التحليلات والملاحظات الختامية"
+const UNBROKEN = "A".repeat(500)
 const SIZES = [
   ["Phone (w-80)", "w-80"],
   ["Desktop (w-full max-w-3xl)", "w-full max-w-3xl"],
@@ -26,9 +28,13 @@ export function TruncatedTextSection() {
             <TruncatedText lines={3}>{NON_LATIN}</TruncatedText>
             <TruncatedText>{CJK}</TruncatedText>
             <TruncatedText lang="ar" dir="rtl">{ARABIC}</TruncatedText>
+            <TruncatedText lines={2}>{UNBROKEN}</TruncatedText>
           </div>
         </Row>
       ))}
+      <Row label="Edge: 500-char unbroken title in PageHeader" className="flex-col items-start">
+        <div className="w-full max-w-3xl"><PageHeader title={UNBROKEN} /></div>
+      </Row>
       <Snippet code={`import TruncatedText from "@/m3-web/boilerplate/common/TruncatedText"
 
 <TruncatedText>{conversation.title}</TruncatedText>        // one line, ellipsis
@@ -57,6 +63,20 @@ export function CompactNumberSection() {
           </table>
         </Row>
       ))}
+      <Row label="Edge: wide table in an overflow-auto wrapper (no page-level scroll)" className="flex-col items-start">
+        <div data-testid="wide-table-wrapper" className="w-80 overflow-auto rounded-xl border border-border">
+          <table className="w-[900px] text-sm">
+            <tbody>
+              {VALUES.slice(0, 5).map((v) => (
+                <tr key={v}>
+                  <td className="py-1 pl-2 text-md-on-surface-variant">{v}</td>
+                  <td className="py-1 pr-2 text-right"><CompactNumber value={v} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Row>
       <Snippet code={`import CompactNumber from "@/m3-web/boilerplate/common/CompactNumber"
 
 <td className="text-right"><CompactNumber value={run.tokens} /></td>
