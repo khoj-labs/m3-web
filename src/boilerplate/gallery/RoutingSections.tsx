@@ -27,7 +27,7 @@ export function PageNotFoundSection() {
 export function DropTrailingSlashSection() {
   return (
     <Section name="DropTrailingSlash" title="DropTrailingSlash">
-      <Typography tone="muted">Redirects /gallery/ to /gallery, keeping search and hash. It replaces the history entry, collapses repeated slashes, leaves the root alone and works under a router basename. It renders nothing.</Typography>
+      <Typography tone="muted">Redirects /gallery/ to /gallery, keeping search and hash. It replaces the history entry, collapses repeated slashes, leaves a no-basename root alone and also fixes /app/ to /app under a router basename. It renders nothing.</Typography>
       <Snippet code={`<BrowserRouter basename="/app">
   <DropTrailingSlash />
   <Routes>...</Routes>

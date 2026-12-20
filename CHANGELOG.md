@@ -5,7 +5,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 ### Added
-- `DropTrailingSlash` (m3 `DropTrailingSlash`, boilerplate/common): place once inside a `BrowserRouter` to redirect `/path/` to `/path` (replace, search and hash kept, repeated slashes collapsed, root untouched, works with a router `basename`). The landing and gallery site use it. Gallery section on the Page components tab.
+- `DropTrailingSlash` (m3 `DropTrailingSlash`, boilerplate/common): place once inside a `BrowserRouter` to redirect `/path/` to `/path` (replace, search and hash kept, repeated slashes collapsed, a no-basename root untouched, `/app/` becomes `/app` under a router `basename`). The landing and gallery site use it. Gallery section on the Page components tab.
 
 ## [2.5.1] - 2026-12-16
 ### Fixed
