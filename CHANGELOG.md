@@ -6,6 +6,7 @@ This project follows [Semantic Versioning](https://semver.org).
 ## [Unreleased]
 ### Added
 - `DropTrailingSlash` (m3 `DropTrailingSlash`, boilerplate/common): place once inside a `BrowserRouter` to redirect `/path/` to `/path` (replace, search and hash kept, repeated slashes collapsed, a no-basename root untouched, `/app/` becomes `/app` under a router `basename`). The landing and gallery site use it. Gallery section on the Page components tab.
+- `CanonicalLink` (m3 `CanonicalLink`, boilerplate/common): keeps one `<link rel="canonical">` in head at the current path without trailing slash, search or hash (root stays `/`), updated on route change and basename-aware. `origin` prop, default `window.location.origin`; the site passes `https://m3.khojlabs.com`. Needed because the static host still answers 200 for `/path/`. Gallery section on the Page components tab.
 
 ## [2.5.1] - 2026-12-16
 ### Fixed

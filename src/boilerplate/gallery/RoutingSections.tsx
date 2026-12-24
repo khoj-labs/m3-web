@@ -24,6 +24,19 @@ export function PageNotFoundSection() {
   )
 }
 
+export function CanonicalLinkSection() {
+  return (
+    <Section name="CanonicalLink" title="CanonicalLink">
+      <Typography tone="muted">Keeps one link rel="canonical" in head, set to the current path without trailing slash, search or hash (root stays "/"), and updates it on route change. It respects a router basename and renders nothing. Pass origin for the production site; it defaults to window.location.origin. Pair it with DropTrailingSlash, since a static host may still answer 200 for /path/.</Typography>
+      <Snippet code={`<BrowserRouter>
+  <DropTrailingSlash />
+  <CanonicalLink origin="https://example.com" />
+  <Routes>...</Routes>
+</BrowserRouter>`} />
+    </Section>
+  )
+}
+
 export function DropTrailingSlashSection() {
   return (
     <Section name="DropTrailingSlash" title="DropTrailingSlash">
