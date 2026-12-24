@@ -5,6 +5,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "predev": "npm run registry:build",
     "dev": "vite",
     "build": "npm run registry:build && tsc -b && vite build",
