@@ -40,6 +40,7 @@ scripts/build-registry.mjs  generates the shadcn registry from the folders above
 - Do not hand-edit shadcn-generated files (`cliGenerated` in `eslint.config.js`); restyle through the theme.
 - Every component or util needs a gallery section (`check:gallery` enforces it). No `console` outside `utils/logger.ts`; use `Logger`.
 - Imports use the `@/` alias: `cn` from `@/lib/utils` (never the bare `cn` package), and no `../` in `src/boilerplate`. The registry depends on it; ESLint enforces it.
+- Every change to `main`, releases included, goes through a pull request; never push to `main` directly. See [docs/GH-PRACTICES.md](docs/GH-PRACTICES.md).
 - Do not "fix" the `typescript` alias to TS 6 or the ESLint v9 pin in `package.json`.
 
 More detail, before you change code: [docs/conventions.md](docs/conventions.md) (component and boilerplate rules, code style, tooling gotchas, common tasks) and [docs/theming.md](docs/theming.md) (theme spec and recipe).
