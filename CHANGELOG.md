@@ -4,6 +4,8 @@ All notable changes to m3-web are documented here.
 This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+
+## [2.6.0] - 2026-12-24
 ### Added
 - `public/_headers` sends a slashless `Link: rel="canonical"` header for `/` and `/gallery` (both slash forms), and `public/sitemap.xml` plus `Sitemap:` in `public/robots.txt` list the same URLs for crawlers that do not run JS.
 - `DropTrailingSlash` (m3 `DropTrailingSlash`, boilerplate/common): place once inside a `BrowserRouter` to redirect `/path/` to `/path` (replace, search and hash kept, repeated slashes collapsed, a no-basename root untouched, `/app/` becomes `/app` under a router `basename`). The landing and gallery site use it. Gallery section on the Page components tab.
