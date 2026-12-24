@@ -61,6 +61,8 @@ npm run dev
 
 Then open `/gallery` to see every component and boilerplate piece in every state. `/` is the landing page.
 
+`make check` runs the typecheck, lint, test, gallery, theme and registry checks. It does not run `npm run build`.
+
 Commands and the six checks that must pass are in [`AGENTS.md`](AGENTS.md); code style and tooling gotchas are in [`docs/conventions.md`](docs/conventions.md).
 
 ## License
