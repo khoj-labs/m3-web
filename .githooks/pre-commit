@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks a commit that stages a secret.
+if ! command -v betterleaks >/dev/null 2>&1; then
+  echo "betterleaks is not installed; install it (brew install betterleaks) to commit." >&2
+  exit 1
+fi
+exec betterleaks git --pre-commit --staged --redact -v
