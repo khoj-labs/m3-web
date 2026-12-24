@@ -69,7 +69,7 @@ m3 is a shadcn registry. `scripts/build-registry.mjs` generates it; nothing abou
 
 ## Releasing
 
-Add entries under `## [Unreleased]` in `CHANGELOG.md` as you work. To release: `npm run release -- patch` (or `minor`, `major`, or an exact version; add `--dry-run` to preview). It needs a clean tree, moves the entries under the new version, bumps `package.json` and the lockfile, runs `check:registry`, commits `Release x.y.z` and tags `vx.y.z`. It does not push; `.githooks/pre-push` refuses a push whose `package.json` version has no tag.
+Add entries under `## [Unreleased]` in `CHANGELOG.md` as you work. Name the branch `<type>/<short-name>`: `fix/` is a patch, `feat/` a minor, `major/` a major, and `chore/`, `docs/`, `refactor/`, `test/` make no release. As the last commit on a `fix/`, `feat/` or `major/` branch, run `npm run release` (preview with `npm run release -- --dry-run`; an explicit `patch`, `minor`, `major` or `x.y.z` overrides the branch). It needs a clean tree, moves the entries under the new version, bumps `package.json` and the lockfile, runs `check:registry` and commits `Release x.y.z`. It does not tag or push: when the PR merges, CI (`tag-release.yml`) tags `main` with `vx.y.z` if that version has no tag yet. If another PR released the same version first, rebase, drop your `Release` commit and rerun.
 
 ## Common tasks
 
