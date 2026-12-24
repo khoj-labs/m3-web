@@ -1,0 +1,12 @@
+# Cloudflare Pages headers. Canonical URLs for crawlers that do not run JS.
+# Canonical form has no trailing slash. Pages does not match /gallery for /gallery/
+# or the reverse, so both forms get the same canonical Link.
+
+/
+  Link: <https://m3.khojlabs.com/>; rel="canonical"
+
+/gallery
+  Link: <https://m3.khojlabs.com/gallery>; rel="canonical"
+
+/gallery/
+  Link: <https://m3.khojlabs.com/gallery>; rel="canonical"

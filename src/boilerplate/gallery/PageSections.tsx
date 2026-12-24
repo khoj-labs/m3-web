@@ -4,7 +4,7 @@ import { AppShellSection, BrandedLayoutSection } from "./LayoutSections"
 import { ListPageExtrasSection, ListPageFiltersSection } from "./ListPageExtrasSections"
 import { EmptyStateSection, ListPageSection } from "./ListPageSections"
 import { PageHeaderSection } from "./PageHeaderSection"
-import { PageNotFoundSection, PrivateRouteSection } from "./RoutingSections"
+import { CanonicalLinkSection, DropTrailingSlashSection, PageNotFoundSection, PrivateRouteSection } from "./RoutingSections"
 
 export function PageComponentsGroup() {
   return (
@@ -16,6 +16,8 @@ export function PageComponentsGroup() {
       <ListPageExtrasSection />
       <EmptyStateSection />
       <PrivateRouteSection />
+      <DropTrailingSlashSection />
+      <CanonicalLinkSection />
       <AppAlertsSection />
       <NavSection />
       <SideNavSection />
