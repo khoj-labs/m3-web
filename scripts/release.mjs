@@ -41,4 +41,7 @@ run('npm', ['run', 'check:registry'])
 run('git', ['add', 'CHANGELOG.md', 'package.json', 'package-lock.json'])
 run('git', ['commit', '-m', `Release ${next}`])
 run('git', ['tag', '-a', `v${next}`, '-m', `m3-web ${next}`])
-console.log(`✓ released v${next}. Push with: git push origin HEAD:main && git push origin v${next}`)
+console.log(`✓ released v${next}. Next:
+  1. git push -u origin HEAD, then open a PR for the release commit (gh pr create)
+  2. merge it with a merge commit, not a squash, so the tagged commit stays in main
+  3. after the merge: git push origin v${next}`)
