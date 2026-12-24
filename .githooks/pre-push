@@ -11,11 +11,3 @@ while read local_ref local_sha remote_ref remote_sha; do
       ;;
   esac
 done
-
-# 2) package.json's current version must already be tagged
-version=$(node -p "require('./package.json').version")
-if ! git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
-  echo "✖ package.json is $version but tag v$version doesn't exist. Run: npm run release"
-  exit 1
-fi
-
