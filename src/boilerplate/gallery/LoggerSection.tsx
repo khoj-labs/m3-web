@@ -45,7 +45,7 @@ export function LoggerSection() {
         Entries below come from onLog(); the same entry is also written to the browser console.
       </Typography>
       <Pre>{entries.length ? prettyJson(entries) : "No entries yet. Press Log."}</Pre>
-      <Snippet code={`Logger.error("API-404: Not found", error)   // code first, details second
+      <Snippet code={`Logger.error("API-404", error)              // code first, details second
 setLogUserId(user.id)                       // attribute later logs to a user
 const stop = onLog(({ logObject, args }) => sendToSentry(logObject, args))`} />
     </Section>
