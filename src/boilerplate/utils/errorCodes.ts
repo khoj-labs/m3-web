@@ -6,17 +6,17 @@
  */
 export const ErrorCodes = {
   api: {
-    badRequest: 'API-400: Bad request',
-    conflict: 'API-409: Conflict',
-    forbidden: 'API-403: Forbidden',
-    network: 'API-NETWORK: Network error (no response)',
-    notFound: 'API-404: Not found',
-    rateLimited: 'API-429: Too many requests',
-    server: 'API-5XX: Server error',
-    timeout: 'API-408: Request timed out',
-    unauthorized: 'API-401: Unauthorized',
-    unknown: 'API-UNKNOWN: Unexpected API error',
-    validation: 'API-422: Validation failed',
+    // Server codes are `API-<status>` (the API contract); the keys below only name the common ones.
+    badRequest: 'API-400',
+    conflict: 'API-409',
+    forbidden: 'API-403',
+    network: 'CLIENT-NETWORK: Network error (no response)',
+    notFound: 'API-404',
+    rateLimited: 'API-429',
+    serverTimeout: 'API-408',
+    timeout: 'CLIENT-TIMEOUT: The client gave up waiting',
+    unauthorized: 'API-401',
+    validation: 'API-422',
   },
   common: {
     cacheParse: 'COM-CACHE-PARSE: Stored value is not valid JSON',
@@ -28,36 +28,23 @@ export const ErrorCodes = {
 
 export const fallbackMessage = 'Something went wrong. Please try again, or contact support if it keeps happening.'
 
-const byStatus: Record<number, string> = {
-  0: ErrorCodes.api.network,
-  400: ErrorCodes.api.badRequest,
-  401: ErrorCodes.api.unauthorized,
-  403: ErrorCodes.api.forbidden,
-  404: ErrorCodes.api.notFound,
-  408: ErrorCodes.api.timeout,
-  409: ErrorCodes.api.conflict,
-  422: ErrorCodes.api.validation,
-  429: ErrorCodes.api.rateLimited,
-}
-
-/** Maps an HTTP status (0 = no response) to an ErrorCodes.api entry. */
+/** Code for an HTTP status: `API-<status>` for any server status; 0 (no response) is CLIENT-NETWORK. */
 export function errorCodeFromStatus(status: number): string {
-  if (byStatus[status]) return byStatus[status]
-  return status >= 500 ? ErrorCodes.api.server : ErrorCodes.api.unknown
+  return status === 0 ? ErrorCodes.api.network : `API-${status}`
 }
 
-/** Throw this from your fetch wrapper; `code` is ready to hand to Logger. */
+/** Throw this from your fetch wrapper; `code` is ready to hand to Logger. Status 0 means no server response. */
 export class ApiError extends Error {
   code: string
   status: number
   /** Optional machine reason from the error body (`{ message, reason }`), e.g. "invalid_zip". */
   reason?: string
 
-  constructor(status: number, message: string = fallbackMessage, reason?: string) {
+  constructor(status: number, message: string = fallbackMessage, reason?: string, code?: string) {
     super(message)
     this.name = 'ApiError'
     this.status = status
-    this.code = errorCodeFromStatus(status)
+    this.code = code ?? errorCodeFromStatus(status)
     this.reason = reason
   }
 }

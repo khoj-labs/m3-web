@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { ApiError, isApiError } from "@/boilerplate/utils/errorCodes"
+import { ApiError, ErrorCodes } from "@/boilerplate/utils/errorCodes"
 import http, { configureHttp } from "@/boilerplate/utils/http"
 
 const json = (body: unknown, status = 200) =>
@@ -44,7 +44,7 @@ describe("http", () => {
     spy.mockRestore()
   })
 
-  it("aborts after the configured timeout and reports 408", async () => {
+  it("aborts after the configured timeout and reports status 0 CLIENT-TIMEOUT", async () => {
     vi.useFakeTimers()
     configureHttp({ timeoutMs: 50 })
     fetchMock.mockImplementation((_url: string, init: RequestInit) => new Promise((_resolve, reject) => {
@@ -54,7 +54,7 @@ describe("http", () => {
     await vi.advanceTimersByTimeAsync(60)
     const error = await result
     vi.useRealTimers()
-    expect(isApiError(error) && error.status).toBe(408)
+    expect(error).toMatchObject({ code: ErrorCodes.api.timeout, status: 0 })
   })
 
   it("passes message and reason from the error body", async () => {

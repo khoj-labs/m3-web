@@ -1,7 +1,7 @@
 /** fetch wrapper with base URL, bearer token, timeout and ApiError. Use when calling a JSON REST API. */
 import { retrieve } from "./cache"
 import { CacheKeys } from "./constants"
-import { ApiError, fallbackMessage } from "./errorCodes"
+import { ApiError, ErrorCodes, fallbackMessage } from "./errorCodes"
 import { getSessionId, Logger } from "./logger"
 
 type HttpConfig = {
@@ -27,17 +27,19 @@ type RequestOptions = {
   timeoutMs?: number
 }
 
-/** Errors with a body are assumed to be `{ message, reason? }`; falls back to statusText. */
+/** Error bodies are `{ status, code, message, reason? }`; without them, API-<status> and statusText stand in. */
 async function errorFrom(response: Response): Promise<ApiError> {
   let message = response.statusText || fallbackMessage
   let reason: string | undefined
+  let code: string | undefined
   try {
-    const body = (await response.json()) as { message?: unknown; reason?: unknown }
+    const body = (await response.json()) as { code?: unknown; message?: unknown; reason?: unknown }
     if (typeof body.message === "string" && body.message) message = body.message
+    if (typeof body.code === "string" && body.code) code = body.code
     if (typeof body.reason === "string" && body.reason) reason = body.reason
   }
   catch { /* body wasn't JSON */ }
-  return new ApiError(response.status, message, reason)
+  return new ApiError(response.status, message, reason, code)
 }
 
 async function request<T>(path: string, { body, form, method, timeoutMs }: RequestOptions): Promise<T> {
@@ -65,7 +67,11 @@ async function request<T>(path: string, { body, form, method, timeoutMs }: Reque
     // 201/204 and other empty responses
     if (response.status === 204 || response.headers.get("content-length") === "0") return {} as T
     try { return (await response.json()) as T }
-    catch { throw new ApiError(response.status, "The server returned an invalid response.") }
+    catch (error) {
+      // Only a parse failure is the server's fault; a timeout or dropped connection mid-body is handled below.
+      if (error instanceof SyntaxError) throw new ApiError(response.status, "The server returned an invalid response.")
+      throw error
+    }
   }
   catch (error) {
     const apiError = toApiError(error)
@@ -77,11 +83,11 @@ async function request<T>(path: string, { body, form, method, timeoutMs }: Reque
   }
 }
 
-/** Anything that isn't already an ApiError is a network failure or a timeout. */
+/** Anything that isn't already an ApiError is a network failure or the client's own timeout, both status 0. */
 function toApiError(error: unknown): ApiError {
   if (error instanceof ApiError) return error
   if (error instanceof DOMException && error.name === "AbortError") {
-    return new ApiError(408, "The request timed out.")
+    return new ApiError(0, "The request timed out.", undefined, ErrorCodes.api.timeout)
   }
   return new ApiError(0, "Could not reach the server. Check your connection.")
 }

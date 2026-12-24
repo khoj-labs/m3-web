@@ -48,8 +48,8 @@ export function ErrorCodesSection() {
           ))}
         </TableBody>
       </Table>
-      <Snippet code={`throw new ApiError(404, "Connection not found")   // .status = 404, .code = "API-404: Not found"
-errorCodeFromStatus(503)                         // "API-5XX: Server error"
+      <Snippet code={`throw new ApiError(404, "Connection not found")   // .status = 404, .code = "API-404"
+errorCodeFromStatus(503)                         // "API-503"
 if (isApiError(error)) Logger.error(error.code, error)`} />
     </Section>
   )

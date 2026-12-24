@@ -22,7 +22,7 @@ Every component is on Base UI; `radix-ui` is no longer a dependency. Two things 
 
 - Every component or util there needs a `<Section name="<FileName>">` in `src/boilerplate/gallery/{ComponentSections,PageSections,UtilSections}.tsx`, with a playground and a `<Snippet code={...} />`. Export it from `src/boilerplate/index.ts`.
 - All logging goes through `Logger` (`utils/logger.ts`). That file is the only place allowed to call `console` (`no-console` is a lint error elsewhere).
-- Throw `ApiError` for HTTP failures; add error codes to `ErrorCodes` in `utils/errorCodes.ts`.
+- Throw `ApiError` for HTTP failures; add error codes to `ErrorCodes` in `utils/errorCodes.ts`. A server code is the body's `code`, or `API-<status>` when it has none. No response is status 0: `CLIENT-NETWORK`, or `CLIENT-TIMEOUT` for the client's own timeout. Only the server sends 408.
 - react-router v7 forbids nested routers. A demo that needs its own router goes in `EmbedRoutes.tsx` and is shown in an `<iframe>`.
 - No MUI, Emotion or Auth0. `PrivateRoute` is auth-agnostic on purpose.
 - **A component that renders data exports its loading skeleton as a sub-part in the same file**: `Foo.Skeleton` (for example `ListPage.Skeleton`), built on `ui/skeleton` and shaped like the content it replaces, never a page-wide spinner. A layout change to the component updates its skeleton in the same change. When data reloads, keep the current content visible and mark it busy (`aria-busy`) instead of covering it. See UI-GUIDE, Data states.
