@@ -6,7 +6,7 @@ This project follows [Semantic Versioning](https://semver.org).
 ## [Unreleased]
 ### Changed
 - `http` keeps the error body's `code`; without one the code is `API-<status>` for any status (`errorCodeFromStatus(503)` is `API-503`). `ApiError` takes an optional fourth `code` argument.
-- Code strings changed, so update anything that matches on them: `ErrorCodes.api` `badRequest`, `conflict`, `forbidden`, `notFound`, `rateLimited`, `unauthorized` and `validation` are now the bare `API-400`, `API-409`, `API-403`, `API-404`, `API-429`, `API-401` and `API-422` (no description). `network` was `API-NETWORK: Network error (no response)` and is now `CLIENT-NETWORK: Network error (no response)`. `timeout` was `API-408: Request timed out` and is now `CLIENT-TIMEOUT: The client gave up waiting`.
+- Code strings changed, so update anything that matches on them: `ErrorCodes.api` `badRequest`, `conflict`, `forbidden`, `notFound`, `rateLimited`, `unauthorized` and `validation` are now the bare `API-400`, `API-409`, `API-403`, `API-404`, `API-429`, `API-401` and `API-422` (no description). `network` was `API-NETWORK: Network error (no response)` and is now `CLIENT-NETWORK`. `timeout` was `API-408: Request timed out` and is now `CLIENT-TIMEOUT`.
 - The client's own timeout was status 408; it is now status 0 with `CLIENT-TIMEOUT`. Status 408 now only comes from the server, with code `API-408` (new key `ErrorCodes.api.serverTimeout`).
 ### Removed
 - `ErrorCodes.api.server` (`API-5XX: Server error`) and `ErrorCodes.api.unknown` (`API-UNKNOWN: Unexpected API error`).
